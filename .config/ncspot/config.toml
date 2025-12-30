@@ -1,0 +1,21 @@
+[program]
+#backend = "pulseaudio"
+use_keyring = false     # ESTO ARREGLA LA PANTALLA NEGRA
+gapless = true
+#username = "fkmq9b5x63vsil0rfb0tntn13"
+#password = "Huevos1.spotify"
+
+[theme]
+background = "#24283b"
+primary = "#c0caf5"
+secondary = "#7aa2f7"   # Azul Tokyo
+title = "#7aa2f7"
+playing = "#bb9af7"     # Violeta para la canción actual
+playing_selected = "#bb9af7"
+highlight = "#c0caf5"
+highlight_bg = "#414868"
+error = "#f7768e"
+statusbar = "#1a1b26"   # Un poco más oscuro que el fondo
+statusbar_progress = "#7aa2f7"
+cmdline = "#c0caf5"
+cmdline_bg = "#1a1b26"

@@ -1,0 +1,91 @@
+-- --- CONFIGURACIÓN BÁSICA ---
+vim.opt.number = true         -- Muestra números de línea
+vim.opt.relativenumber = false -- Números relativos para saltar rápido
+vim.opt.mouse = 'a'           -- Habilitar ratón
+vim.opt.ignorecase = true     -- Ignorar mayúsculas al buscar
+vim.opt.smartcase = true      -- ...a menos que uses una mayúscula
+vim.opt.termguicolors = true  -- Colores reales de 24 bits
+vim.opt.tabstop = 4           -- Tamaño de tabulación
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+
+-- --- GESTOR DE PLUGINS (Lazy.nvim) ---
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not vim.loop.fs_stat(lazypath) then
+  vim.fn.system({
+    "git", "clone", "--filter=blob:none",
+    "https://github.com/folke/lazy.nvim.git", "--branch=stable", lazypath,
+  })
+end
+vim.opt.rtp:prepend(lazypath)
+
+-- --- INSTALACIÓN DEL TEMA TOKYO NIGHT ---
+require("lazy").setup({
+  {
+    "folke/tokyonight.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      style = "storm", -- Forzamos el estilo 'storm' que elegiste
+      transparent = true, -- IMPORTANTE: Esto permite ver tu fondo a través de Alacritty
+      terminal_colors = true,
+      styles = {
+        sidebars = "transparent",
+        floats = "transparent",
+      },
+    },
+    config = function(_, opts)
+      require("tokyonight").setup(opts)
+      vim.cmd([[colorscheme tokyonight-storm]])
+    end,
+  },
+  -- Opcional: Barra de estado inferior elegante
+  {
+    "nvim-lualine/lualine.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    opts = { options = { theme = "tokyonight" } }
+  },
+  {
+    "neovim/nvim-lspconfig", -- Configuraciones para el servidor de lenguaje
+    dependencies = {
+      "williamboman/mason.nvim",           -- Instalador de servidores
+      "williamboman/mason-lspconfig.nvim", -- Puente entre mason y lspconfig
+      "hrsh7th/nvim-cmp",                  -- El motor de autocompletado
+      "hrsh7th/cmp-nvim-lsp",              -- Fuente de LSP para nvim-cmp
+      "L3MON4D3/LuaSnip",                  -- Motor de snippets
+    },
+    config = function()
+      -- Configuración de Mason
+      require("mason").setup()
+      require("mason-lspconfig").setup({
+        ensure_installed = { "lua_ls", "pyright" } -- Servidores a instalar automáticamente
+      })
+
+      -- Configuración de nvim-cmp (Autocompletado visual)
+      local cmp = require("cmp")
+      cmp.setup({
+        snippet = {
+          expand = function(args) require("luasnip").lsp_expand(args.body) end,
+        },
+        mapping = cmp.mapping.preset.insert({
+          ['<C-b>'] = cmp.mapping.scroll_docs(-4),
+          ['<C-f>'] = cmp.mapping.scroll_docs(4),
+          ['<Space>'] = cmp.mapping.complete(),
+          ['<CR>'] = cmp.mapping.confirm({ select = true }), -- Enter para confirmar
+        }),
+        sources = cmp.config.sources({
+          { name = 'nvim_lsp' },
+        })
+      })
+
+      -- Configuración de servidores específicos
+      local capabilities = require('cmp_nvim_lsp').default_capabilities()
+      local lspconfig = require('lspconfig')
+      
+      -- Servidor para Lua
+      lspconfig.lua_ls.setup({ capabilities = capabilities })
+      -- Servidor para Python (ejemplo)
+      lspconfig.pyright.setup({ capabilities = capabilities })
+    end,
+  },
+})

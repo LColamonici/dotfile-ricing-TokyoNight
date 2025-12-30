@@ -1,0 +1,4 @@
+2025-12-29 04:29:02.047 [info] update#setState disabled
+2025-12-29 04:29:02.049 [info] update#ctor - updates are disabled as there is no update URL
+2025-12-29 04:29:04.798 [error] Blocked vscode-webview request vscode-webview://1hvbo564cq8ji2b5ern3c6u4sk7uauhrqmsqd7a4ukn3aa77o8k5/index.html?id=3c561fb9-368f-4a18-b501-8667f72eaa77&parentId=1&origin=3c561fb9-368f-4a18-b501-8667f72eaa77&swVersion=4&extensionId=&platform=electron&vscode-resource-base-authority=vscode-resource.vscode-cdn.net&parentOrigin=vscode-file%3A%2F%2Fvscode-app&disableServiceWorker=true
+2025-12-29 04:30:32.664 [info] Extension host with pid 19653 exited with code: 0, signal: unknown.
